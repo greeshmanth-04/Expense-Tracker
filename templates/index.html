@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+<link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+<script src="https://kit.fontawesome.com/07cb9e6b8e.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<div class="a d-flex justify-content-center">
+
+    <div class="b">
+
+        <h1 class="c text-center mb-4">
+            <i class="fa-solid fa-coins coin mr-2"></i>
+            Expense Tracker
+        </h1>
+
+        <form action="/add" method="POST" class="expense-form">
+
+            <div class="d">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" name="person" placeholder="Person Name" required>
+            </div>
+
+            <div class="d">
+                <i class="fa-solid fa-tag"></i>
+                <input type="text" name="name" placeholder="Expense Name" required>
+            </div>
+
+            <div class="d">
+                <i class="fa-solid fa-indian-rupee-sign"></i>
+                <input type="number" step="0.01" name="amount" placeholder="Amount" required>
+            </div>
+
+            <button type="submit" class="submit">
+                Add Expense
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<hr>
+
+{% for person, person_expenses in expenses.items() %}
+
+<div class="e">
+
+    <h3>{{ person }}</h3>
+
+    <div class="">
+        {% for expense in person_expenses %}
+        <div class="card mr-5">
+            <div>
+                <strong>{{ expense.name }}</strong><br>
+                ₹{{ expense.amount }}
+            </div>
+            <div class="d-flex flex-row justify-content-end">
+                <a href="/delete/{{ person }}/{{ loop.index0 }}" class="del">
+                    <i class="fa-solid fa-trash"></i>
+                </a>
+
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="total">
+        Total: ₹{{ totals[person] }}
+    </div>
+
+</div>
+
+{% endfor %}
+
+</body>
+</html>
